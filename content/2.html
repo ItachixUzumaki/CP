@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NeuralSakura — 60-Day Growth System</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #050508;
+    --bg2: #0a0a12;
+    --bg3: #0f0f1a;
+    --card: #111122;
+    --card2: #161628;
+    --border: rgba(100,80,255,0.18);
+    --border2: rgba(0,210,255,0.15);
+    --purple: #7c3aed;
+    --purple2: #a855f7;
+    --neon: #00d2ff;
+    --neon2: #39ff14;
+    --pink: #ff2d78;
+    --gold: #ffd700;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --accent-glow: 0 0 20px rgba(124,58,237,0.5), 0 0 40px rgba(0,210,255,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* --- NOISE TEXTURE OVERLAY --- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* --- SCROLLBAR --- */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(5,5,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--neon), var(--purple2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .nav-links a:hover { color: var(--neon); }
+
+  /* --- LAYOUT --- */
+  main { padding-top: 56px; }
+  section { position: relative; z-index: 1; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+  .section-pad { padding: 80px 0; }
+
+  /* --- HERO --- */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -20%, rgba(124,58,237,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0,210,255,0.12) 0%, transparent 60%),
+      var(--bg);
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at center, black 20%, transparent 80%);
+  }
+  .hero-inner { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple2);
+    margin-bottom: 2rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+  }
+  .hero-badge::before { content: '◆'; font-size: 8px; }
+  h1.hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 0.3rem;
+  }
+  .title-line1 {
+    background: linear-gradient(135deg, #fff 30%, var(--neon) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .title-line2 {
+    background: linear-gradient(135deg, var(--purple2) 0%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .hero-tagline {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 500;
+    color: var(--muted);
+    margin: 1.2rem 0 2.5rem;
+    letter-spacing: 1px;
+  }
+  .hero-tagline span { color: var(--neon); }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--neon));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .stat-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .hero-cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple), var(--neon));
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 0 30px rgba(124,58,237,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(124,58,237,0.6); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--neon);
+    border: 1px solid var(--neon);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: rgba(0,210,255,0.08); }
+
+  /* --- SECTION HEADERS --- */
+  .sec-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin-bottom: 0.6rem;
+  }
+  h2.sec-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+  .sec-desc { color: var(--muted); max-width: 600px; font-size: 0.95rem; }
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--neon));
+    border-radius: 2px;
+    margin: 1rem 0 3.5rem;
+  }
+
+  /* --- CARDS --- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(124,58,237,0.5); transform: translateY(-3px); }
+  .card-neon {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 14px;
+    padding: 24px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .card-neon:hover { border-color: rgba(0,210,255,0.5); transform: translateY(-3px); }
+
+  /* --- GRID SYSTEMS --- */
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.5rem; }
+
+  /* --- STRATEGY OVERVIEW --- */
+  #strategy { background: var(--bg2); }
+  .pillar-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--purple);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .pillar-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+  .tag {
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .tag-purple { background: rgba(124,58,237,0.18); color: var(--purple2); border: 1px solid rgba(124,58,237,0.3); }
+  .tag-neon { background: rgba(0,210,255,0.1); color: var(--neon); border: 1px solid rgba(0,210,255,0.25); }
+  .tag-pink { background: rgba(255,45,120,0.12); color: var(--pink); border: 1px solid rgba(255,45,120,0.25); }
+  .tag-gold { background: rgba(255,215,0,0.12); color: var(--gold); border: 1px solid rgba(255,215,0,0.25); }
+  .tag-green { background: rgba(57,255,20,0.1); color: var(--neon2); border: 1px solid rgba(57,255,20,0.25); }
+
+  /* --- AUDIENCE BLOCK --- */
+  .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .aud-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    background: var(--bg3);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .aud-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .aud-name { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.95rem; color: #fff; }
+  .aud-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  /* --- ALGORITHM CARDS --- */
+  .algo-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: var(--bg3); border-radius: 10px; border-left: 3px solid var(--purple); margin-bottom: 12px; }
+  .algo-icon { font-size: 1.4rem; }
+  .algo-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem; color: var(--purple2); margin-bottom: 4px; }
+
+  /* --- CALENDAR --- */
+  #calendar { background: var(--bg); }
+  .week-block { margin-bottom: 3rem; }
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, rgba(124,58,237,0.15), transparent);
+    border-left: 4px solid var(--purple);
+    border-radius: 0 8px 8px 0;
+  }
+  .week-num { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 0.85rem; color: var(--purple2); }
+  .week-theme { font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 600; color: #fff; letter-spacing: 1px; }
+  .week-goal { font-size: 0.78rem; color: var(--muted); margin-left: auto; }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    margin-bottom: 1rem;
+  }
+  .day-card:hover { border-color: rgba(124,58,237,0.5); box-shadow: 0 4px 30px rgba(124,58,237,0.1); }
+  .day-header {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    cursor: pointer;
+    background: var(--card2);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .day-card.open .day-header { border-bottom-color: var(--border); }
+  .day-num-badge {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--purple), var(--neon));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .day-title-text { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.05rem; color: #fff; line-height: 1.3; }
+  .day-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .format-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .fmt-short { background: rgba(57,255,20,0.15); color: var(--neon2); }
+  .fmt-long { background: rgba(0,210,255,0.15); color: var(--neon); }
+  .fmt-hybrid { background: rgba(255,215,0,0.15); color: var(--gold); }
+  .chevron { color: var(--muted); transition: transform 0.3s; font-size: 1rem; }
+  .day-card.open .chevron { transform: rotate(180deg); }
+  .day-body { display: none; padding: 20px; }
+  .day-card.open .day-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .detail-block { }
+  .detail-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--neon); margin-bottom: 6px; font-family: 'Rajdhani', sans-serif; }
+  .detail-text { font-size: 0.85rem; color: var(--text); line-height: 1.6; }
+  .detail-text ul { padding-left: 16px; }
+  .detail-text li { margin-bottom: 3px; }
+  .hook-box {
+    background: linear-gradient(135deg, rgba(255,45,120,0.08), rgba(124,58,237,0.08));
+    border: 1px solid rgba(255,45,120,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #ffd1e8;
+    line-height: 1.5;
+  }
+  .thumb-box {
+    background: rgba(0,210,255,0.06);
+    border: 1px solid rgba(0,210,255,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.83rem;
+    color: #cdf5ff;
+    line-height: 1.5;
+  }
+  .tools-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool-pill {
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--purple2);
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .seo-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .seo-pill {
+    background: rgba(57,255,20,0.08);
+    border: 1px solid rgba(57,255,20,0.2);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+    color: var(--neon2);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+  }
+
+  /* --- TOOLS --- */
+  #tools { background: var(--bg2); }
+  .tool-category-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple2);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .tool-card:hover { border-color: rgba(0,210,255,0.4); transform: translateY(-2px); }
+  .tool-header { display: flex; align-items: center; justify-content: space-between; }
+  .tool-name { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; }
+  .tool-link { font-size: 0.7rem; color: var(--neon); text-decoration: none; opacity: 0.7; }
+  .tool-link:hover { opacity: 1; }
+  .tool-use { font-size: 0.82rem; color: var(--text); }
+  .tool-power { font-size: 0.8rem; color: var(--muted); font-style: italic; padding-top: 6px; border-top: 1px solid var(--border); }
+
+  /* --- ANIME SYSTEM --- */
+  #anime { background: var(--bg); }
+  .prompt-block {
+    background: var(--card2);
+    border: 1px solid rgba(255,45,120,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .prompt-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--pink); letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+  .prompt-text {
+    font-family: 'Inter', monospace;
+    font-size: 0.78rem;
+    color: #d0d0e8;
+    line-height: 1.8;
+    background: rgba(0,0,0,0.3);
+    padding: 14px;
+    border-radius: 8px;
+    border-left: 3px solid var(--pink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .workflow-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--card);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .step-circle {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--neon));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .step-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem; color: var(--purple2); margin-bottom: 4px; }
+
+  /* --- MONETIZATION --- */
+  #monetization { background: var(--bg2); }
+  .mono-phase {
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 2rem;
+  }
+  .mono-phase::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 36px;
+    bottom: -1rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--purple), transparent);
+  }
+  .phase-dot {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--neon));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .phase-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--gold); margin-bottom: 6px; }
+  .phase-body { font-size: 0.85rem; color: var(--text); line-height: 1.7; }
+  .phase-tag { display: inline-block; background: rgba(255,215,0,0.12); color: var(--gold); border: 1px solid rgba(255,215,0,0.25); padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-family: 'Rajdhani', sans-serif; font-weight: 700; margin-top: 6px; }
+
+  .product-card {
+    background: var(--card2);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .product-card:hover { transform: translateY(-3px); }
+  .product-icon { font-size: 2.2rem; margin-bottom: 10px; }
+  .product-name { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem; color: var(--gold); margin-bottom: 6px; }
+
+  /* --- VIRAL PSYCHOLOGY --- */
+  #psychology { background: var(--bg); }
+  .psych-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .psych-card:hover { transform: translateY(-3px); }
+  .psych-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--neon));
+  }
+  .psych-icon { font-size: 2rem; margin-bottom: 12px; }
+  .psych-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
+
+  /* --- FOOTER --- */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    text-align: center;
+  }
+  .footer-brand { font-family: 'Orbitron', monospace; font-size: 1.2rem; font-weight: 900; background: linear-gradient(90deg, var(--neon), var(--purple2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .footer-text { font-size: 0.8rem; color: var(--muted); }
+
+  /* Animations */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(124,58,237,0.3); }
+    50% { box-shadow: 0 0 40px rgba(0,210,255,0.4); }
+  }
+  .pulse { animation: pulse-glow 3s ease-in-out infinite; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeInUp 0.7s ease both; }
+  .fade-in-2 { animation: fadeInUp 0.7s 0.15s ease both; }
+  .fade-in-3 { animation: fadeInUp 0.7s 0.3s ease both; }
+
+  /* Progress bar */
+  .prog-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 100px; height: 6px; width: 100%; margin-top: 8px; }
+  .prog-bar { height: 6px; border-radius: 100px; background: linear-gradient(90deg, var(--purple), var(--neon)); }
+
+  /* Info rows */
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { color: var(--muted); }
+  .info-val { color: var(--text); font-weight: 500; text-align: right; }
+
+  /* Strategy feature list */
+  .feature-list { list-style: none; padding: 0; }
+  .feature-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .feature-list li::before { content: '▹'; color: var(--neon); flex-shrink: 0; margin-top: 1px; }
+  .feature-list li:last-child { border-bottom: none; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .day-card.open .day-body { grid-template-columns: 1fr; }
+    .day-header { grid-template-columns: 48px 1fr auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">NEURALSAKURA</div>
+  <ul class="nav-links">
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#calendar">Calendar</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#anime">Anime AI</a></li>
+    <li><a href="#monetization">Monetize</a></li>
+    <li><a href="#psychology">Viral</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="container hero-inner">
+    <div class="hero-badge fade-in">60-Day Growth System · AI + Anime Creator OS</div>
+    <h1 class="hero-title fade-in-2">
+      <span class="title-line1">NEURAL</span>
+      <span class="title-line2">SAKURA</span>
+    </h1>
+    <p class="hero-tagline fade-in-3">
+      Where <span>Artificial Intelligence</span> meets <span>Anime Storytelling</span> — and algorithms bow down.
+    </p>
+    <div class="hero-cta-row fade-in-3">
+      <a href="#calendar" class="btn-primary pulse">View 60-Day Calendar</a>
+      <a href="#strategy" class="btn-ghost">See The Strategy</a>
+    </div>
+    <div class="hero-stats fade-in-3">
+      <div class="hero-stat">
+        <span class="stat-num">60</span>
+        <div class="stat-label">Days to Launch</div>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">100K</span>
+        <div class="stat-label">Sub Target</div>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">4</span>
+        <div class="stat-label">Content Pillars</div>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">$5K+</span>
+        <div class="stat-label">Month 3 Revenue Goal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STRATEGY OVERVIEW
+════════════════════════════════════════════ -->
+<section id="strategy" class="section-pad">
+  <div class="container">
+    <div class="sec-label">Channel Blueprint</div>
+    <h2 class="sec-title">Growth Strategy Overview</h2>
+    <p class="sec-desc">NeuralSakura is engineered to dominate a virtually untapped intersection: AI tutorials delivered through the visual language of anime. This is your operating system.</p>
+    <div class="section-divider"></div>
+
+    <!-- AUDIENCE + POSITIONING -->
+    <div class="grid-2" style="margin-bottom:3rem;">
+      <div class="card">
+        <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.15rem;color:#fff;margin-bottom:1.2rem;">🎯 Target Audience</h3>
+        <div class="audience-grid">
+          <div class="aud-item">
+            <div class="aud-icon">🧑‍🎨</div>
+            <div>
+              <div class="aud-name">AI Creators</div>
+              <div class="aud-desc">Artists learning to generate anime visuals with AI tools</div>
+            </div>
+          </div>
+          <div class="aud-item">
+            <div class="aud-icon">🎓</div>
+            <div>
+              <div class="aud-name">Beginners</div>
+              <div class="aud-desc">Zero-to-one learners entering the AI content world</div>
+            </div>
+          </div>
+          <div class="aud-item">
+            <div class="aud-icon">⛩️</div>
+            <div>
+              <div class="aud-name">Anime Fans</div>
+              <div class="aud-desc">Fans hungry for AI-generated anime stories and art</div>
+            </div>
+          </div>
+          <div class="aud-item">
+            <div class="aud-icon">🤖</div>
+            <div>
+              <div class="aud-name">Tech Enthusiasts</div>
+              <div class="aud-desc">Early adopters chasing every new AI tool drop</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.15rem;color:#fff;margin-bottom:1.2rem;">🏆 Why This Channel Wins</h3>
+        <ul class="feature-list">
+          <li>Anime aesthetic in AI content is visually unique — no one else owns this lane at scale</li>
+          <li>Double virality: AI tools content is evergreen searchable; anime emotion content is share-triggering</li>
+          <li>Faceless-friendly format — no camera needed, full automation possible</li>
+          <li>AI tool affiliate revenue stacks on top of ad revenue from day one</li>
+          <li>Anime fanbase is fiercely loyal — once you earn it, retention soars</li>
+          <li>Daily Shorts build algorithmic momentum while Long-form earns watch time</li>
+          <li>Trend-surfing capability: any new AI tool becomes a content angle instantly</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GROWTH SYSTEMS -->
+    <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;color:var(--neon);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;">⚡ Three-System Growth Engine</h3>
+    <div class="grid-3" style="margin-bottom:3rem;">
+      <div class="card">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">🚀 Shorts Virality System</div>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">Post 1–2 Shorts daily in the first 30 days. Hook in 0.5 seconds. Use anime reveal effects, before/after AI transformations, and AI art speedruns. Each Short ends with a call-to-action pointing to Long-form content. Shorts farm the browse feed; Long-form keeps viewers on channel.</p>
+        <div class="tag-row">
+          <span class="tag tag-green">Daily Upload</span>
+          <span class="tag tag-neon">0–60s Format</span>
+          <span class="tag tag-purple">Browse Feed</span>
+        </div>
+        <div class="prog-bar-wrap" style="margin-top:14px;">
+          <div class="prog-bar" style="width:90%;"></div>
+        </div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">Virality Potential: 90%</div>
+      </div>
+      <div class="card">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">📺 Long-Form Authority System</div>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">3–4 long-form videos per week (8–20 min). Deep tutorials on AI tools, anime AI cinematic projects, and workflow reveals. These build trust, watch time, and search ranking. Structured with tight hooks, chapter timestamps, and B-roll generated via AI. Each video is a mini-masterclass.</p>
+        <div class="tag-row">
+          <span class="tag tag-neon">8–20 Min</span>
+          <span class="tag tag-purple">SEO Authority</span>
+          <span class="tag tag-gold">Watch Time</span>
+        </div>
+        <div class="prog-bar-wrap" style="margin-top:14px;">
+          <div class="prog-bar" style="width:78%;"></div>
+        </div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">Authority Building: 78%</div>
+      </div>
+      <div class="card">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">🧠 Algorithm Hacking System</div>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">Every video is engineered for click-through rate and average view duration. Thumbnails use anime faces with high-contrast text. Titles use curiosity gaps. Videos use pattern interrupts every 30 seconds. End screens always push a related video. Comments are seeded with questions to boost engagement.</p>
+        <div class="tag-row">
+          <span class="tag tag-pink">CTR Hacking</span>
+          <span class="tag tag-purple">Retention Loops</span>
+          <span class="tag tag-neon">Curiosity Gap</span>
+        </div>
+        <div class="prog-bar-wrap" style="margin-top:14px;">
+          <div class="prog-bar" style="width:95%;"></div>
+        </div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">Algorithm Alignment: 95%</div>
+      </div>
+    </div>
+
+    <!-- CONTENT PILLARS -->
+    <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;color:var(--neon);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;">🗂️ Four Content Pillars</h3>
+    <div class="grid-4">
+      <div class="card-neon" style="text-align:center;">
+        <div style="font-size:2rem;margin-bottom:10px;">🛠️</div>
+        <div class="pillar-title" style="text-align:center;">AI Tutorials</div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Step-by-step breakdowns of Midjourney, Runway, Pika, and every tool that drops. Searchable, evergreen, authority-building.</p>
+        <div class="tag-row" style="justify-content:center;margin-top:12px;"><span class="tag tag-neon">Evergreen SEO</span></div>
+      </div>
+      <div class="card-neon" style="text-align:center;">
+        <div style="font-size:2rem;margin-bottom:10px;">⛩️</div>
+        <div class="pillar-title" style="text-align:center;">Anime AI Generation</div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Cinematic anime scenes, character consistency series, short anime films all generated 100% with AI. Emotionally viral.</p>
+        <div class="tag-row" style="justify-content:center;margin-top:12px;"><span class="tag tag-pink">Viral Emotion</span></div>
+      </div>
+      <div class="card-neon" style="text-align:center;">
+        <div style="font-size:2rem;margin-bottom:10px;">🔍</div>
+        <div class="pillar-title" style="text-align:center;">Tool Breakdowns</div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Honest reviews, comparisons, tier lists, and "which tool wins" showdowns. Drives search traffic and affiliate clicks.</p>
+        <div class="tag-row" style="justify-content:center;margin-top:12px;"><span class="tag tag-gold">Affiliate $$$</span></div>
+      </div>
+      <div class="card-neon" style="text-align:center;">
+        <div style="font-size:2rem;margin-bottom:10px;">🎬</div>
+        <div class="pillar-title" style="text-align:center;">Viral Edits & Experiments</div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Wild AI experiments, transformation videos, "I made this in 10 minutes with AI" challenges. Pure entertainment + share fuel.</p>
+        <div class="tag-row" style="justify-content:center;margin-top:12px;"><span class="tag tag-purple">Share Bait</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     60-DAY CALENDAR
+════════════════════════════════════════════ -->
+<section id="calendar" class="section-pad">
+  <div class="container">
+    <div class="sec-label">Content Engine</div>
+    <h2 class="sec-title">60-Day Content Calendar</h2>
+    <p class="sec-desc">Every day is engineered. Click any day to expand the full production brief.</p>
+    <div class="section-divider"></div>
+
+    <!-- WEEK 1 -->
+    <div class="week-block">
+      <div class="week-header">
+        <div class="week-num">WEEK 1</div>
+        <div class="week-theme">LAUNCH IGNITION — Viral Curiosity Drops</div>
+        <div class="week-goal">Goal: 1K subscribers + first viral Short</div>
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">01</div>
+          <div>
+            <div class="day-title-text">I Made an Entire Anime Scene With AI in 60 Seconds 🤯</div>
+            <div class="day-meta"><span class="format-badge fmt-short">Short</span><span class="tag tag-pink" style="padding:2px 8px;font-size:0.65rem;">LAUNCH VIDEO</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block">
+            <div class="detail-label">Hook (First 3 Seconds)</div>
+            <div class="hook-box">"You are watching an AI generate a full anime cinematic scene... in real time. Watch what happens in the next 55 seconds."</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Content Breakdown</div>
+            <div class="detail-text"><ul>
+              <li>0–3s: Screen recording of blank canvas, dramatic music starts</li>
+              <li>3–20s: Time-lapse of Midjourney prompt generating anime scene</li>
+              <li>20–40s: Runway motion brings the image to life</li>
+              <li>40–55s: Final cinematic cut with ElevenLabs AI voice narration</li>
+              <li>55–60s: "Follow for daily AI + Anime content"</li>
+            </ul></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">AI Tools Used</div>
+            <div class="tools-pills">
+              <span class="tool-pill">Midjourney</span>
+              <span class="tool-pill">Runway Gen-3</span>
+              <span class="tool-pill">ElevenLabs</span>
+              <span class="tool-pill">CapCut</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Thumbnail Concept</div>
+            <div class="thumb-box">Split-screen: Left = blank white canvas; Right = stunning anime sunset city scene. Bold red text: "60 SECONDS" overlaid. High contrast, pure curiosity.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Editing Style</div>
+            <div class="detail-text">Ultra-fast cuts every 2–3 seconds. Zooms on generation moments. Lofi synthwave beat. Bright subtitle captions (white + yellow). Screen shake on reveals.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">SEO Keywords</div>
+            <div class="seo-pills"><span class="seo-pill">AI anime art</span><span class="seo-pill">midjourney anime</span><span class="seo-pill">AI art tutorial</span><span class="seo-pill">AI video generation</span><span class="seo-pill">anime AI</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">02</div>
+          <div>
+            <div class="day-title-text">5 AI Tools That EVERY Anime Creator Needs in 2025</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block">
+            <div class="detail-label">Hook (First 3 Seconds)</div>
+            <div class="hook-box">"These 5 AI tools just deleted 90% of the work anime creators used to spend years learning. I'm going to show you all of them right now."</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Content Breakdown</div>
+            <div class="detail-text"><ul>
+              <li>0–45s: Power hook + what you'll learn</li>
+              <li>1–4min: Tool 1 — Midjourney (anime image gen)</li>
+              <li>4–7min: Tool 2 — Runway (anime video motion)</li>
+              <li>7–9min: Tool 3 — ElevenLabs (anime voice)</li>
+              <li>9–11min: Tool 4 — Leonardo AI (consistent characters)</li>
+              <li>11–13min: Tool 5 — CapCut (editing flow)</li>
+              <li>13–14min: CTA — subscribe + free prompt list</li>
+            </ul></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">AI Tools Used</div>
+            <div class="tools-pills">
+              <span class="tool-pill">Midjourney</span><span class="tool-pill">Runway</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">Leonardo AI</span><span class="tool-pill">CapCut</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Thumbnail Concept</div>
+            <div class="thumb-box">5 tool logos arranged in an anime-style HUD overlay. Background: dark cyberpunk anime city. Text: "5 AI TOOLS" in glowing neon. Creator reaction face (or anime character).</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">SEO Keywords</div>
+            <div class="seo-pills"><span class="seo-pill">best AI tools 2025</span><span class="seo-pill">AI tools for creators</span><span class="seo-pill">anime AI tools</span><span class="seo-pill">midjourney tutorial</span><span class="seo-pill">AI video tools</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">03</div>
+          <div>
+            <div class="day-title-text">This AI Prompt Generates INSANE Anime Art (Copy This)</div>
+            <div class="day-meta"><span class="format-badge fmt-short">Short</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block">
+            <div class="detail-label">Hook (First 3 Seconds)</div>
+            <div class="hook-box">"Copy this prompt exactly. Watch what AI does." [Screen fills with prompt text, dramatic pause, then BOOM — stunning result.]</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Content Breakdown</div>
+            <div class="detail-text"><ul>
+              <li>0–5s: Show the prompt on screen (readable, clean font)</li>
+              <li>5–25s: Live generation, zoom into details as it renders</li>
+              <li>25–45s: Breakdown of each prompt element and why it works</li>
+              <li>45–60s: 3 variations shown back-to-back at rapid speed</li>
+            </ul></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">AI Tools Used</div>
+            <div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">CapCut</span></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Thumbnail Concept</div>
+            <div class="thumb-box">Gorgeous anime character close-up with "THIS PROMPT 👇" text. Curiosity-driven. Warm lighting, cinematic framing.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">SEO Keywords</div>
+            <div class="seo-pills"><span class="seo-pill">midjourney anime prompt</span><span class="seo-pill">anime art prompt</span><span class="seo-pill">AI art prompt</span><span class="seo-pill">midjourney tips</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">04</div>
+          <div>
+            <div class="day-title-text">Runway vs Pika: Which AI Video Tool Makes Better Anime?</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block">
+            <div class="detail-label">Hook</div>
+            <div class="hook-box">"One of these tools just made me feel like I was watching a real anime. The other completely failed. Let me show you which is which — and save you the $40/month subscription mistake."</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Content Breakdown</div>
+            <div class="detail-text"><ul>
+              <li>Hook + stakes (which is worth your money?)</li>
+              <li>Round 1: Same anime image, both tools animate it</li>
+              <li>Round 2: Camera movement test</li>
+              <li>Round 3: Lip sync / character motion test</li>
+              <li>Verdict: Price, quality, use case breakdown</li>
+              <li>Recommendation + affiliate links</li>
+            </ul></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">AI Tools Used</div>
+            <div class="tools-pills"><span class="tool-pill">Runway Gen-3</span><span class="tool-pill">Pika Labs</span><span class="tool-pill">Midjourney</span><span class="tool-pill">CapCut</span></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Thumbnail Concept</div>
+            <div class="thumb-box">Runway logo vs Pika logo in epic battle pose. Anime-styled explosion between them. "WHICH WINS?" in massive text. Fire colors.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">SEO Keywords</div>
+            <div class="seo-pills"><span class="seo-pill">runway vs pika</span><span class="seo-pill">AI video comparison</span><span class="seo-pill">best AI video tool</span><span class="seo-pill">pika labs review</span><span class="seo-pill">runway gen-3</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">05</div>
+          <div>
+            <div class="day-title-text">I Built a Full Anime Character With AI (No Art Skills Needed)</div>
+            <div class="day-meta"><span class="format-badge fmt-hybrid">Hybrid</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block">
+            <div class="detail-label">Hook</div>
+            <div class="hook-box">"I have zero drawing ability. I just made a complete anime character with a backstory, personality, and 12 different poses — all with AI. Here's the full process."</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Content Breakdown</div>
+            <div class="detail-text"><ul>
+              <li>Character concept using ChatGPT (name, backstory, design brief)</li>
+              <li>Leonardo AI character sheet generation with consistent seeding</li>
+              <li>Multiple poses and expressions shown</li>
+              <li>60s Short teaser cut from this video posted same day</li>
+              <li>Community post: "Name this character" engagement loop</li>
+            </ul></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">AI Tools Used</div>
+            <div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Leonardo AI</span><span class="tool-pill">CapCut</span><span class="tool-pill">Canva</span></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Thumbnail Concept</div>
+            <div class="thumb-box">Full anime character in hero pose, glowing aura. "I MADE HER" text with pointing arrow. Dark gradient background with sparkles.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">SEO Keywords</div>
+            <div class="seo-pills"><span class="seo-pill">AI anime character</span><span class="seo-pill">create anime character AI</span><span class="seo-pill">Leonardo AI tutorial</span><span class="seo-pill">AI character design</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 6 -->
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">06</div>
+          <div>
+            <div class="day-title-text">ChatGPT + Midjourney = The Perfect Anime Story Generator</div>
+            <div class="day-meta"><span class="format-badge fmt-short">Short</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block">
+            <div class="detail-label">Hook</div>
+            <div class="hook-box">"What if ChatGPT wrote the story AND Midjourney drew every scene? I tried it. The result was actually emotional. Watch."</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Content Breakdown</div>
+            <div class="detail-text"><ul>
+              <li>Type a story concept into ChatGPT live on screen</li>
+              <li>ChatGPT outputs 5 scene descriptions</li>
+              <li>Each scene fed into Midjourney — results shown in rapid montage</li>
+              <li>Final emotional scene with piano music plays</li>
+              <li>"I'll make this into a full video — follow to see it"</li>
+            </ul></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">AI Tools Used</div>
+            <div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Midjourney</span><span class="tool-pill">CapCut</span></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Thumbnail</div>
+            <div class="thumb-box">ChatGPT logo + Midjourney logo with a "+" between them, floating over a beautiful AI anime scene. "STORYTELLING UNLOCKED" text.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">SEO Keywords</div>
+            <div class="seo-pills"><span class="seo-pill">ChatGPT anime</span><span class="seo-pill">midjourney storytelling</span><span class="seo-pill">AI story generator</span><span class="seo-pill">AI anime story</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 7 -->
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">07</div>
+          <div>
+            <div class="day-title-text">Week 1 Results: What Happened When I Uploaded Every Day (Full Stats)</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block">
+            <div class="detail-label">Hook</div>
+            <div class="hook-box">"I uploaded an AI anime video every single day for 7 days on a brand new channel. Here's every view, every subscriber, every mistake — completely transparent."</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Content Breakdown</div>
+            <div class="detail-text"><ul>
+              <li>Stats reveal for each day (genuine transparency)</li>
+              <li>Which video performed best and why</li>
+              <li>What I'd change in Week 2</li>
+              <li>Lessons on thumbnail CTR, title, hooks</li>
+              <li>CTA: Subscribe to watch the journey continue</li>
+            </ul></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">AI Tools Used</div>
+            <div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">CapCut</span><span class="tool-pill">Canva</span></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Thumbnail</div>
+            <div class="thumb-box">Analytics screenshot in background, shocked anime character reaction. "7 DAYS. HONEST RESULTS." — This drives curiosity and trust simultaneously.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">SEO Keywords</div>
+            <div class="seo-pills"><span class="seo-pill">YouTube growth experiment</span><span class="seo-pill">new YouTube channel results</span><span class="seo-pill">AI YouTube channel</span><span class="seo-pill">faceless channel growth</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 2 -->
+    <div class="week-block">
+      <div class="week-header">
+        <div class="week-num">WEEK 2</div>
+        <div class="week-theme">TUTORIAL AUTHORITY — Deep Tool Mastery</div>
+        <div class="week-goal">Goal: 5K subscribers + first 100K-view Short</div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">08</div>
+          <div>
+            <div class="day-title-text">The Complete Midjourney Anime Prompt Formula (Beginner to Pro)</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"95% of people use Midjourney wrong. This is the exact prompt formula I use to generate cinematic anime art that looks like a Studio Ghibli movie — and you can copy it in 10 minutes."</div></div>
+          <div class="detail-block"><div class="detail-label">Content Breakdown</div><div class="detail-text"><ul><li>The 7-element prompt formula (subject, style, lighting, mood, camera, quality, AR)</li><li>Live demos: bad prompt vs good prompt comparison</li><li>Anime-specific style tags (Studio Ghibli, Makoto Shinkai, 4K cinematic)</li><li>Negative prompt strategy for clean results</li><li>5 ready-to-use template prompts given away</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">AI Tools Used</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">ChatGPT</span><span class="tool-pill">Notion</span></div></div>
+          <div class="detail-block"><div class="detail-label">Thumbnail</div><div class="thumb-box">Side-by-side: ugly AI art (bad prompt) vs stunning anime cinematic (good prompt). Red X on left, green check on right. "THE FORMULA" in bold.</div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">midjourney prompts</span><span class="seo-pill">midjourney anime tutorial</span><span class="seo-pill">best midjourney prompts</span><span class="seo-pill">anime AI art tutorial</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">09</div>
+          <div>
+            <div class="day-title-text">AI Just Gave This Anime Character a VOICE (ElevenLabs Tutorial)</div>
+            <div class="day-meta"><span class="format-badge fmt-hybrid">Hybrid</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"Watch me give a completely AI-generated anime character a real voice, a personality, and emotions — in under 5 minutes. This is the future of storytelling."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Character from Day 5 receives a voice via ElevenLabs</li><li>Live ElevenLabs walkthrough: voice cloning and design</li><li>Emotional line reading showcase</li><li>Short teaser clip posted as a companion Short</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">ElevenLabs</span><span class="tool-pill">Leonardo AI</span><span class="tool-pill">Runway</span><span class="tool-pill">CapCut</span></div></div>
+          <div class="detail-block"><div class="detail-label">Thumbnail</div><div class="thumb-box">Anime character with glowing mouth/speech waves, ElevenLabs logo watermark visible. "SHE CAN TALK NOW" in massive text. Emotional expression on character face.</div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">ElevenLabs tutorial</span><span class="seo-pill">AI voice anime</span><span class="seo-pill">AI voice cloning</span><span class="seo-pill">anime AI voice</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">10</div>
+          <div>
+            <div class="day-title-text">How to Make $1,000 Selling AI Anime Art (No Skills Required)</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"People are selling AI-generated anime art for $50 per image on Etsy and Gumroad. I'm going to show you exactly how — step by step — so you can start this week."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Market research: where anime AI art sells (Etsy, Gumroad, Redbubble)</li><li>What sells best (character prints, wallpaper packs, wallscrolls)</li><li>Full workflow: prompt → generate → upscale → list → sell</li><li>Pricing strategy</li><li>Affiliate link to Midjourney subscription in description</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">Canva</span><span class="tool-pill">ChatGPT</span><span class="tool-pill">Gumroad</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">sell AI art</span><span class="seo-pill">make money AI art</span><span class="seo-pill">AI art business</span><span class="seo-pill">passive income AI</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">11</div>
+          <div>
+            <div class="day-title-text">I Recreated a Naruto Scene 100% With AI (Side by Side)</div>
+            <div class="day-meta"><span class="format-badge fmt-short">Short</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"I picked one of the most iconic anime scenes ever made... and rebuilt it from scratch using only AI. Side by side. No editing. Just prompts."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Iconic anime-inspired (original, not copyright infringing) scene shown</li><li>AI recreation prompt engineering live</li><li>Side-by-side comparison at 50/50 screen split</li><li>Reveal: "The AI version is actually cinematic in a different way"</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">Runway</span><span class="tool-pill">CapCut</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI anime recreation</span><span class="seo-pill">anime AI art</span><span class="seo-pill">midjourney anime</span><span class="seo-pill">AI vs anime</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">12</div>
+          <div>
+            <div class="day-title-text">Leonardo AI Full Tutorial: Consistent Anime Characters in Minutes</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"The biggest problem with AI art is characters changing every single image. Leonardo AI just solved that. Here's the exact setting that makes your anime character look the same in every scene."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Leonardo AI overview and why it's better for consistency</li><li>Character seeding and image reference technique</li><li>Creating a 12-pose character sheet in one session</li><li>Consistency score comparison (with vs without technique)</li><li>Building a small scene with consistent character</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Leonardo AI</span><span class="tool-pill">ChatGPT</span><span class="tool-pill">CapCut</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">Leonardo AI tutorial</span><span class="seo-pill">AI character consistency</span><span class="seo-pill">Leonardo AI anime</span><span class="seo-pill">consistent AI characters</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">13</div>
+          <div>
+            <div class="day-title-text">The Saddest AI Anime Story I've Ever Made (Emotional Short Film)</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"I asked ChatGPT to write the saddest short story it could. Then I made it into a 3-minute anime film with only AI. I genuinely got emotional editing this."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Story generation via ChatGPT (sad, redemptive arc)</li><li>5 scene images generated in Midjourney</li><li>Motion applied via Runway (slow, cinematic pans)</li><li>Emotional AI voiceover via ElevenLabs</li><li>Piano score layered in CapCut</li><li>"Behind the scenes" section reveals the making</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Midjourney</span><span class="tool-pill">Runway</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">CapCut</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI anime short film</span><span class="seo-pill">emotional anime AI</span><span class="seo-pill">AI storytelling</span><span class="seo-pill">anime AI video</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">14</div>
+          <div>
+            <div class="day-title-text">14 Days, 14 Videos: My AI Anime Channel Growth Report 📊</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"14 days ago this channel had zero subscribers. Zero views. Zero. Here's what changed — the data, the lessons, the wins, and the failure I almost didn't share."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Full analytics breakdown (be transparent)</li><li>Best performing content type analysis</li><li>Biggest lesson: what surprised you most</li><li>Week 3 strategy shift preview</li><li>Community challenge: suggest a video idea in the comments</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">YouTube Studio</span><span class="tool-pill">CapCut</span><span class="tool-pill">Canva</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">YouTube growth case study</span><span class="seo-pill">AI channel growth</span><span class="seo-pill">new YouTube channel</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 3 -->
+    <div class="week-block">
+      <div class="week-header">
+        <div class="week-num">WEEK 3</div>
+        <div class="week-theme">ANIME STORYTELLING SERIES — Character Arcs Begin</div>
+        <div class="week-goal">Goal: 15K subscribers + Series following</div>
+      </div>
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">15</div>
+          <div>
+            <div class="day-title-text">SAKURA PROTOCOL Ep.1: The AI Girl Who Remembers Everything (Original Anime)</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span><span class="tag tag-pink" style="padding:2px 8px;font-size:0.65rem;">SERIES LAUNCH</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"This is Episode 1 of the world's first fully AI-generated anime series. Every scene, every voice, every frame — made with artificial intelligence. 3 months ago this was impossible."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>3-minute cinematic anime episode</li><li>Consistent protagonist introduced (AI character from Day 5)</li><li>Story: AI girl awakens with perfect human memory in a broken world</li><li>Behind-the-scenes production breakdown after episode</li><li>"Like + Subscribe to see Episode 2 next week"</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Leonardo AI</span><span class="tool-pill">Runway Gen-3</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">CapCut</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI anime series</span><span class="seo-pill">AI generated anime</span><span class="seo-pill">original anime AI</span><span class="seo-pill">anime short film AI</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">16</div>
+          <div>
+            <div class="day-title-text">How I Made That Anime Episode in 72 Hours (Behind the Scenes)</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"You watched the anime. Now see how one person, no team, no budget, made a cinematic AI episode in 72 hours. The workflow I'll show you works for anything."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Hour-by-hour breakdown of the production process</li><li>Storyboarding with ChatGPT technique</li><li>Prompt-to-frame workflow at scale</li><li>Audio layering system in CapCut</li><li>What to outsource vs do yourself</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Notion</span><span class="tool-pill">Leonardo AI</span><span class="tool-pill">CapCut</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI content creation workflow</span><span class="seo-pill">how to make AI anime</span><span class="seo-pill">AI video production</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">17</div>
+          <div>
+            <div class="day-title-text">Top 10 AI Image Generators Ranked: The HONEST Tier List</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"I tested every major AI image generator for anime output quality. Some surprised me. Most disappointed me. Here's the complete tier list — S to F — with actual side-by-side results."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>S Tier: Midjourney (raw quality), Leonardo AI (consistency)</li><li>A Tier: Adobe Firefly, Ideogram, DALL-E 3</li><li>B Tier: Playground AI, Canva AI</li><li>C/D/F tiers with honest reasons</li><li>Affiliate links for S and A tier tools</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">All major image generators</span><span class="tool-pill">CapCut</span><span class="tool-pill">Canva</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI image generator tier list</span><span class="seo-pill">best AI image generator 2025</span><span class="seo-pill">midjourney vs dalle</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">18</div>
+          <div>
+            <div class="day-title-text">Turning YOUR Comments Into Anime Scenes (Community Vote Episode)</div>
+            <div class="day-meta"><span class="format-badge fmt-hybrid">Hybrid</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"You commented your most random anime scene ideas. I turned the top 5 into AI art. Some of these are absolutely unhinged. Let's see what you made me create."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Read 5 community suggestions on screen</li><li>Live generation for each one in Midjourney</li><li>Reactions and commentary on the results</li><li>Community votes on the best scene via poll</li><li>"Drop more ideas below for next week's episode"</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">CapCut</span><span class="tool-pill">YouTube Community</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI anime generator</span><span class="seo-pill">anime community</span><span class="seo-pill">AI art generation</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">19</div>
+          <div>
+            <div class="day-title-text">The Fastest Way to Make Money With AI in 2025 (No Skills)</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"In 2025, the fastest business you can start today costs $20/month and generates assets while you sleep. I'll show you 5 ways creators are cashing in — with zero prior experience."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Method 1: AI art digital packs on Gumroad</li><li>Method 2: Faceless YouTube channel (meta — this channel!)</li><li>Method 3: Anime AI content for brands on Fiverr</li><li>Method 4: AI prompt packs sold as templates</li><li>Method 5: Print-on-demand with AI designs</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">Gumroad</span><span class="tool-pill">Canva</span><span class="tool-pill">ChatGPT</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">make money with AI</span><span class="seo-pill">AI income 2025</span><span class="seo-pill">passive income AI</span><span class="seo-pill">AI side hustle</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">20</div>
+          <div>
+            <div class="day-title-text">Watch AI Build an Entire Cyberpunk Anime World (Timelapse)</div>
+            <div class="day-meta"><span class="format-badge fmt-short">Short</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"Building a cyberpunk anime world from nothing in 45 seconds. No pauses. No edits. Just pure AI generation."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Environment art timelapse: street level → rooftops → skyline → full city</li><li>Each generation shown in 8 seconds</li><li>Final world reveal with epic BGM</li><li>"Full tutorial in my next long-form"</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">CapCut</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">cyberpunk anime AI</span><span class="seo-pill">AI world building</span><span class="seo-pill">anime cyberpunk art</span></div></div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <div class="day-num-badge">21</div>
+          <div>
+            <div class="day-title-text">SAKURA PROTOCOL Ep.2: The Memory of Rain</div>
+            <div class="day-meta"><span class="format-badge fmt-long">Long-Form</span><span class="tag tag-pink" style="padding:2px 8px;font-size:0.65rem;">SERIES</span></div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"Episode 2 of Sakura Protocol is here. She's starting to remember things that shouldn't be possible. And the world outside is getting darker."</div></div>
+          <div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>4-minute cinematic AI anime episode</li><li>Emotional memory flashback scenes using sepia + desaturation effects</li><li>Rain environment animations via Runway</li><li>Cliffhanger ending (drives return viewers)</li></ul></div></div>
+          <div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Leonardo AI</span><span class="tool-pill">Runway</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">CapCut</span></div></div>
+          <div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI anime series episode 2</span><span class="seo-pill">AI generated anime story</span><span class="seo-pill">anime AI film</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 4 -->
+    <div class="week-block">
+      <div class="week-header">
+        <div class="week-num">WEEK 4</div>
+        <div class="week-theme">MONETIZATION SIGNALS — Products + Affiliates Launched</div>
+        <div class="week-goal">Goal: 25K subs + First $500 in affiliate revenue</div>
+      </div>
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header"><div class="day-num-badge">22</div><div><div class="day-title-text">The Anime AI Prompt Pack That Changed My Workflow (Free Download)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div>
+        <div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"I'm giving away 50 anime AI prompts that took me weeks to perfect. For free. Today only. These are the exact prompts I use for every video."</div></div><div class="detail-block"><div class="detail-label">Strategy</div><div class="detail-text">Free prompts → email capture via Gumroad free product → builds list for future paid products. Each prompt category demonstrated live.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">Gumroad</span><span class="tool-pill">ChatGPT</span><span class="tool-pill">Notion</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">free anime AI prompts</span><span class="seo-pill">midjourney prompts free</span><span class="seo-pill">anime prompt pack</span></div></div></div>
+      </div>
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header"><div class="day-num-badge">23</div><div><div class="day-title-text">I Used AI to Generate 30 Days of YouTube Thumbnails (Full System)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div>
+        <div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"What if you never had to design another YouTube thumbnail manually? I built a system that generates 30 ready-to-use anime-style thumbnails in one sitting."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Thumbnail anatomy: what makes people click</li><li>Midjourney + Canva workflow for batch thumbnail generation</li><li>Text overlay system for consistent branding</li><li>Template pack announcement (paid product: $9)</li></ul></div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">Canva</span><span class="tool-pill">ChatGPT</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">YouTube thumbnail AI</span><span class="seo-pill">anime thumbnail design</span><span class="seo-pill">AI thumbnail generator</span></div></div></div>
+      </div>
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header"><div class="day-num-badge">24</div><div><div class="day-title-text">Pika Labs 2.0 Is Wild — The Best AI Video I've Ever Made</div><div class="day-meta"><span class="format-badge fmt-short">Short</span></div></div><div class="chevron">▾</div></div>
+        <div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"Pika just dropped an update that completely changes what's possible with AI anime video. This clip took me 3 minutes to make. Watch it."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Pure showcase Short: single stunning 10-second AI anime clip generated in Pika, played twice with slow-motion replay and music reaction. Minimal text, maximum visual impact.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Pika Labs</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">Pika Labs anime</span><span class="seo-pill">Pika 2.0</span><span class="seo-pill">AI anime video</span><span class="seo-pill">best AI video 2025</span></div></div></div>
+      </div>
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header"><div class="day-num-badge">25</div><div><div class="day-title-text">How I'd Start an AI Anime Channel From Scratch in 2025 (If I Knew Nothing)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div>
+        <div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"If I lost everything and had to rebuild this channel with zero knowledge and $50 total — here's exactly what I'd do, in what order, on what day."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Day 1 action plan (tools, first video concept)</li><li>Week 1 content strategy</li><li>Mistakes to avoid (the ones I made)</li><li>$50 budget breakdown</li><li>Affiliate links embedded naturally</li></ul></div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Midjourney</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">how to start YouTube channel 2025</span><span class="seo-pill">AI YouTube channel guide</span><span class="seo-pill">faceless YouTube 2025</span></div></div></div>
+      </div>
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header"><div class="day-num-badge">26</div><div><div class="day-title-text">SAKURA PROTOCOL Ep.3: The Last Human City</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span><span class="tag tag-pink" style="padding:2px 8px;font-size:0.65rem;">SERIES</span></div></div><div class="chevron">▾</div></div>
+        <div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"She found the last human city. But something is wrong with the people inside it. Episode 3 — the moment everything changes."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Cinematic AI anime episode 5 minutes. Introduces second character (villain/ally ambiguous). Uses contrast between warm city interior and cold exterior. Drives maximum emotional investment.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Leonardo AI</span><span class="tool-pill">Runway</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI anime Sakura Protocol</span><span class="seo-pill">anime AI episode</span><span class="seo-pill">AI generated story anime</span></div></div></div>
+      </div>
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header"><div class="day-num-badge">27</div><div><div class="day-title-text">I Made $847 From a YouTube Channel I Started 30 Days Ago (Full Breakdown)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div>
+        <div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"30 days. $847. One AI anime YouTube channel. I'm showing every dollar — where it came from, what worked, what I'd do different starting tomorrow."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Revenue breakdown: AdSense + affiliates + digital products</li><li>Which videos drove the most affiliate clicks</li><li>Email list size and Gumroad sales from free prompt pack</li><li>Month 2 monetization plan teased</li></ul></div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">YouTube Studio</span><span class="tool-pill">Gumroad</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">YouTube income report</span><span class="seo-pill">make money YouTube 2025</span><span class="seo-pill">AI channel revenue</span></div></div></div>
+      </div>
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header"><div class="day-num-badge">28</div><div><div class="day-title-text">My Entire AI Content Creation Stack (Every Tool, Every Cost)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div>
+        <div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"Here's every single AI tool I pay for, what it costs, why I use it, and whether it's actually worth the money. No sponsorships. No BS. Full transparency."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Complete tool stack review with ROI analysis for each tool. Affiliate links for every recommended tool. Community post follows asking "which tool should I review next?"</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">All tools in stack</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI tools worth it</span><span class="seo-pill">AI tool stack 2025</span><span class="seo-pill">best AI tools review</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- WEEKS 5-8 SUMMARY BLOCKS -->
+    <div class="week-block">
+      <div class="week-header">
+        <div class="week-num">WEEK 5</div>
+        <div class="week-theme">ADVANCED TECHNIQUES — Pro-Level AI Production</div>
+        <div class="week-goal">Goal: 40K subs + Launch first paid product</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">29</div><div><div class="day-title-text">Advanced Runway Techniques: Camera Control for Cinematic AI Anime</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"Most people use Runway Gen-3 for basic motion. I'm going to show you the camera control system that makes AI anime look like it was shot by a real cinematographer."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>Runway camera motion types: orbit, zoom, crane, dolly</li><li>Anime-specific camera language (sakuga-inspired)</li><li>Combining multiple shots into a fluid sequence</li><li>Before/after comparison reel</li></ul></div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Runway Gen-3</span><span class="tool-pill">Midjourney</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">Runway Gen-3 tutorial</span><span class="seo-pill">AI cinematic video</span><span class="seo-pill">Runway camera control</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">30</div><div><div class="day-title-text">30 Days of AI Anime: The Video That Changed Everything</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"This is exactly halfway. 30 days in. And I need to show you what I've discovered about where AI anime content is heading — because it's bigger than I expected."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Reflective milestone video. Best content montage from days 1–29. Reveal Month 2 plans. First major paid product announcement: "The NeuralSakura Prompt Bible" — 200 prompts for $27.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">CapCut</span><span class="tool-pill">Gumroad</span><span class="tool-pill">Canva</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">30 day YouTube challenge</span><span class="seo-pill">AI creator journey</span><span class="seo-pill">AI YouTube results</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">31</div><div><div class="day-title-text">Building an Entire Anime World Bible Using Only AI (World-Building Guide)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"Every great anime starts with a world that feels alive. I used AI to build every element of a fictional world — the history, the factions, the geography — and it took 3 hours."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text"><ul><li>ChatGPT world-building prompt templates</li><li>Faction design + visual identity via Midjourney</li><li>Map generation with AI image tools</li><li>Connecting world lore to character stories</li></ul></div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Midjourney</span><span class="tool-pill">Notion</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI world building</span><span class="seo-pill">anime world building</span><span class="seo-pill">ChatGPT storytelling</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">32</div><div><div class="day-title-text">The $27 AI Prompt Bible: Is It Worth It? (Honest Review of My Own Product)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"I'm reviewing my own product today. No bias. I'll show you every prompt inside it, what works, what I'd improve, and whether $27 is the right price."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Walkthrough of the product. Live demos of prompts inside it. Drives purchases through transparent self-review. Announce a bundle with a complementary product.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">Gumroad</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI prompt pack review</span><span class="seo-pill">midjourney prompt bible</span><span class="seo-pill">anime prompts 2025</span></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header">
+        <div class="week-num">WEEKS 6–7</div>
+        <div class="week-theme">SCALE & SERIES — Audience Deepening + Community Building</div>
+        <div class="week-goal">Goal: 65K subs + $2K monthly revenue</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">35</div><div><div class="day-title-text">SAKURA PROTOCOL Ep.4–5: The War for Memory (Double Episode Special)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span><span class="tag tag-pink" style="padding:2px 8px;font-size:0.65rem;">SERIES</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"You've been asking. Episode 4 AND 5 drop together today. The war begins. And I won't spoil anything else."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">10-minute double episode. Battle sequences using Runway motion. Character development scenes. Series mid-point climax. Behind-the-scenes mini-documentary appended.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Leonardo AI</span><span class="tool-pill">Runway Gen-3</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">Sakura Protocol anime</span><span class="seo-pill">AI anime battle</span><span class="seo-pill">AI series anime</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">38</div><div><div class="day-title-text">I Hired an AI to Run My YouTube Channel for 48 Hours (Experiment)</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"I gave ChatGPT full creative control of my YouTube channel for 48 hours. It chose the topic, wrote the script, generated the visuals, and planned the upload. Here's what it created."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Meta experiment: document ChatGPT as "creative director". Show the prompts, show the outputs. Discuss automation limits. High shares from tech and creator communities.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Midjourney</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI runs YouTube channel</span><span class="seo-pill">ChatGPT experiment</span><span class="seo-pill">AI automation YouTube</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">42</div><div><div class="day-title-text">Anime AI Asset Pack Vol.1: Download 100 Free Backgrounds</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"100 AI-generated anime backgrounds — all 4K, all royalty-free, all made with Midjourney. Completely free download for subscribers. Here's how to use them in your own content."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Free asset pack as lead magnet for email list. Demonstrates all backgrounds in a showcase reel. Teaches how to use them. Introduces "Premium Pack Vol.2" — paid upsell.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Midjourney</span><span class="tool-pill">Gumroad</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">free anime backgrounds</span><span class="seo-pill">AI anime assets</span><span class="seo-pill">anime background pack</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">45</div><div><div class="day-title-text">I Turned a Reddit Post Into a 5-Minute AI Anime Film (Fan Request)</div><div class="day-meta"><span class="format-badge fmt-hybrid">Hybrid</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"Someone posted this story on Reddit three years ago. It has 47,000 upvotes. I turned it into an anime. They just saw it for the first time."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Community-sourced story adaptation. High emotional resonance + shareability. Reddit cross-post drives new audience. Chain: community request → production → reaction video (next week).</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">ChatGPT</span><span class="tool-pill">Midjourney</span><span class="tool-pill">Runway</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">anime adaptation AI</span><span class="seo-pill">Reddit story anime</span><span class="seo-pill">AI anime film</span></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- WEEK 8 -->
+    <div class="week-block">
+      <div class="week-header">
+        <div class="week-num">WEEK 8–9</div>
+        <div class="week-theme">SERIES FINALE + MONETIZATION PEAK — 100K Push</div>
+        <div class="week-goal">Goal: 100K subs + $5K monthly revenue + Monetization unlocked</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">50</div><div><div class="day-title-text">SAKURA PROTOCOL — SERIES FINALE: The Last Algorithm</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span><span class="tag tag-gold" style="padding:2px 8px;font-size:0.65rem;">FINALE</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"This is it. The Sakura Protocol ends today. Everything that happened — every episode, every memory, every sacrifice — it all led to this moment. I genuinely don't know if I should have made this ending."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">15-minute series finale. Maximum production quality. Full character arc resolution. Credits sequence. Post-credits teaser for Season 2. This video is designed to be shared broadly as a cultural moment in AI content.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Leonardo AI</span><span class="tool-pill">Runway Gen-3</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">Pika Labs</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI anime finale</span><span class="seo-pill">Sakura Protocol ending</span><span class="seo-pill">best AI anime series</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">54</div><div><div class="day-title-text">The NeuralSakura Masterclass Is Here: Everything I Know in One Video</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span><span class="tag tag-gold" style="padding:2px 8px;font-size:0.65rem;">FLAGSHIP</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"This is the video I wish existed when I started. Everything I know about AI anime creation — condensed, organized, and free. 90 minutes. No fluff. This is the masterclass."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">90-minute flagship tutorial. Full production pipeline soup-to-nuts. This video drives subscriptions organically for months after upload. Serves as evergreen channel flagship. All affiliate links in description.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">All tools</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">AI anime masterclass</span><span class="seo-pill">complete AI tutorial</span><span class="seo-pill">AI content creation full guide</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">58</div><div><div class="day-title-text">I Hit 100K Subscribers With AI Anime Content — Here's Exactly How</div><div class="day-meta"><span class="format-badge fmt-long">Long-Form</span><span class="tag tag-gold" style="padding:2px 8px;font-size:0.65rem;">MILESTONE</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">"60 days. 0 subscribers to 100,000. Here's the complete breakdown of every decision, every video, every strategy that got us here. I'm keeping nothing back."</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Full channel post-mortem. Complete data transparency. Strategy retrospective. Revenue breakdown. What's coming in the next 60 days. This video drives virality through authenticity and serves as a long-tail growth driver.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">YouTube Studio</span><span class="tool-pill">CapCut</span><span class="tool-pill">Canva</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">100k YouTube subscribers</span><span class="seo-pill">YouTube growth strategy 2025</span><span class="seo-pill">AI YouTube channel success</span></div></div></div></div>
+        <div class="day-card" onclick="toggleDay(this)"><div class="day-header"><div class="day-num-badge">60</div><div><div class="day-title-text">SAKURA PROTOCOL Season 2: The Next Chapter Begins (Official Teaser)</div><div class="day-meta"><span class="format-badge fmt-short">Short</span><span class="tag tag-purple" style="padding:2px 8px;font-size:0.65rem;">SERIES RETURN</span></div></div><div class="chevron">▾</div></div><div class="day-body"><div class="detail-block"><div class="detail-label">Hook</div><div class="hook-box">[No words. Just the opening 45 seconds of Season 2 Episode 1 — raw, cinematic, unannounced.]</div></div><div class="detail-block"><div class="detail-label">Content</div><div class="detail-text">Pure cinematic teaser. No explanation. Drops without warning as a Short. The final video in the 60-day system. The series continues. The channel momentum continues. The audience stays.</div></div><div class="detail-block"><div class="detail-label">Tools</div><div class="tools-pills"><span class="tool-pill">Leonardo AI</span><span class="tool-pill">Runway Gen-3</span><span class="tool-pill">ElevenLabs</span><span class="tool-pill">CapCut</span></div></div><div class="detail-block"><div class="detail-label">SEO Keywords</div><div class="seo-pills"><span class="seo-pill">Sakura Protocol Season 2</span><span class="seo-pill">AI anime new series</span><span class="seo-pill">NeuralSakura</span></div></div></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TOOL STACK
+════════════════════════════════════════════ -->
+<section id="tools" class="section-pad">
+  <div class="container">
+    <div class="sec-label">Creator Arsenal</div>
+    <h2 class="sec-title">The Complete Tool Stack</h2>
+    <p class="sec-desc">Every tool is chosen for maximum output quality and growth leverage. Affiliate-linkable tools are marked with ★.</p>
+    <div class="section-divider"></div>
+
+    <div class="tool-category-title">🎨 AI Image Generation</div>
+    <div class="grid-3">
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">★ Midjourney</div><a href="https://midjourney.com" class="tool-link">midjourney.com ↗</a></div>
+        <div class="tool-use">Primary anime image generation. Used for all key art, backgrounds, and character renders.</div>
+        <div class="tag-row"><span class="tag tag-gold">Affiliate: $10/mo</span></div>
+        <div class="tool-power">The undisputed king of aesthetic quality. Anime styles render with cinematic fidelity unmatched by competitors. Style reference system enables consistent outputs.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">★ Leonardo AI</div><a href="https://leonardo.ai" class="tool-link">leonardo.ai ↗</a></div>
+        <div class="tool-use">Character consistency across episodes. Canvas tool for scene composition. Fine-tuned anime models.</div>
+        <div class="tag-row"><span class="tag tag-gold">Affiliate: $12/mo</span></div>
+        <div class="tool-power">Best tool for keeping the same character look across 50+ images. The image-to-image seeding system is unmatched for anime series production workflows.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">Adobe Firefly</div><a href="https://firefly.adobe.com" class="tool-link">firefly.adobe.com ↗</a></div>
+        <div class="tool-use">Commercially safe image generation. Thumbnail elements and background compositions.</div>
+        <div class="tag-row"><span class="tag tag-neon">Free tier</span></div>
+        <div class="tool-power">Commercially licensed outputs mean zero copyright risk on monetized content. Integrates directly with Canva and Photoshop for seamless workflows.</div>
+      </div>
+    </div>
+
+    <div class="tool-category-title">🎬 AI Video Generation</div>
+    <div class="grid-3">
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">★ Runway Gen-3 Alpha</div><a href="https://runwayml.com" class="tool-link">runwayml.com ↗</a></div>
+        <div class="tool-use">Primary video generation tool. Animates static anime images with cinematic camera movement, lighting dynamics, and character motion.</div>
+        <div class="tag-row"><span class="tag tag-gold">Affiliate: $15/mo</span></div>
+        <div class="tool-power">Camera direction system gives professional cinematographic control. Slow pans and subtle motion transforms AI images into film-quality scenes. Best-in-class for anime production.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">★ Pika Labs</div><a href="https://pika.art" class="tool-link">pika.art ↗</a></div>
+        <div class="tool-use">Secondary video tool. Used for action sequences, special effects, and quick clips for Shorts.</div>
+        <div class="tag-row"><span class="tag tag-gold">Affiliate: $8/mo</span></div>
+        <div class="tool-power">Faster generation cycles make it ideal for Shorts production. Modify region feature allows surgical control over specific parts of animated scenes.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">Kling AI</div><a href="https://klingai.com" class="tool-link">klingai.com ↗</a></div>
+        <div class="tool-use">Extended duration video generation (up to 3 minutes). Used for Series episode full-scene shots.</div>
+        <div class="tag-row"><span class="tag tag-neon">Free Credits</span></div>
+        <div class="tool-power">Longer output windows eliminate cut-rate editing. Motion realism for character walking and environmental detail is strongest in this tool class.</div>
+      </div>
+    </div>
+
+    <div class="tool-category-title">🎙️ AI Voice & Audio</div>
+    <div class="grid-3">
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">★ ElevenLabs</div><a href="https://elevenlabs.io" class="tool-link">elevenlabs.io ↗</a></div>
+        <div class="tool-use">All voiceovers and character voices for the Sakura Protocol series. Voice cloning for consistent character audio.</div>
+        <div class="tag-row"><span class="tag tag-gold">Affiliate: $11/mo</span></div>
+        <div class="tool-power">Emotional range in voice synthesis is essential for anime storytelling. A character crying or whispering is only possible at this quality tier. The difference between good AI anime and emotional AI anime.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">Suno AI</div><a href="https://suno.ai" class="tool-link">suno.ai ↗</a></div>
+        <div class="tool-use">Original soundtrack generation for episodes. Anime-style OST, battle themes, emotional scores.</div>
+        <div class="tag-row"><span class="tag tag-neon">Free tier</span></div>
+        <div class="tool-power">Generating original OST eliminates copyright strikes on YouTube. Suno produces anime-adjacent J-pop, orchestral, and synthwave tracks indistinguishable from licensed music.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">Murf AI</div><a href="https://murf.ai" class="tool-link">murf.ai ↗</a></div>
+        <div class="tool-use">Tutorial narration and explanation voiceovers. Professional presenter voice for long-form content.</div>
+        <div class="tag-row"><span class="tag tag-purple">$19/mo</span></div>
+        <div class="tool-power">Clear, authoritative voice output ideal for tutorial content where listeners need to follow instructions. Much more natural cadence than text-to-speech alternatives.</div>
+      </div>
+    </div>
+
+    <div class="tool-category-title">✂️ Editing & Production</div>
+    <div class="grid-3">
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">★ CapCut</div><a href="https://capcut.com" class="tool-link">capcut.com ↗</a></div>
+        <div class="tool-use">Primary editing platform. All Shorts and long-form videos edited here. Auto-captions, effects, and AI features.</div>
+        <div class="tag-row"><span class="tag tag-green">Free</span></div>
+        <div class="tool-power">Auto-caption system with stylized fonts is a viral multiplier for Shorts. AI background removal, voice enhancement, and beat sync cut editing time by 70% vs Premiere.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">Canva</div><a href="https://canva.com" class="tool-link">canva.com ↗</a></div>
+        <div class="tool-use">Thumbnail design, end screens, channel art, digital product covers, and social media graphics.</div>
+        <div class="tag-row"><span class="tag tag-neon">Free / $13 Pro</span></div>
+        <div class="tool-power">Magic Design and AI image tools make professional thumbnails producible in under 10 minutes. Brand kit feature ensures visual consistency across 60+ uploads.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">DaVinci Resolve</div><a href="https://blackmagicdesign.com" class="tool-link">blackmagicdesign.com ↗</a></div>
+        <div class="tool-use">Color grading for cinematic anime episodes. Used for series production where premium quality is required.</div>
+        <div class="tag-row"><span class="tag tag-green">Free</span></div>
+        <div class="tool-power">Professional color science elevates AI anime from looking "generated" to looking cinematic. The gap between CapCut color and DaVinci color is visible to audiences even without knowing why.</div>
+      </div>
+    </div>
+
+    <div class="tool-category-title">🧠 Productivity & Strategy</div>
+    <div class="grid-3">
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">★ ChatGPT (Plus)</div><a href="https://chat.openai.com" class="tool-link">chat.openai.com ↗</a></div>
+        <div class="tool-use">Script writing, story generation, prompt engineering, title ideation, SEO research, and full channel strategy assistance.</div>
+        <div class="tag-row"><span class="tag tag-gold">Affiliate: $20/mo</span></div>
+        <div class="tool-power">The creative backbone. Every video idea, script, and title goes through a ChatGPT refinement loop before production. Using it as a co-writer multiplies output quality without multiplying time.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">Notion AI</div><a href="https://notion.so" class="tool-link">notion.so ↗</a></div>
+        <div class="tool-use">Content calendar, prompt library, series bible, asset tracking, and production workflow management.</div>
+        <div class="tag-row"><span class="tag tag-purple">$10/mo</span></div>
+        <div class="tool-power">Operating a 60-day daily content system is a project management challenge. Notion keeps prompts, scripts, asset links, and publish dates in one system preventing chaos at scale.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-header"><div class="tool-name">TubeBuddy / VidIQ</div><a href="https://tubebuddy.com" class="tool-link">tubebuddy.com ↗</a></div>
+        <div class="tool-use">YouTube SEO research, keyword competition analysis, A/B title testing, and competitor channel analysis.</div>
+        <div class="tag-row"><span class="tag tag-gold">Affiliate: $9/mo</span></div>
+        <div class="tool-power">Finding low-competition, high-volume keywords before writing a single title is the difference between 200 views and 20,000 views on the same quality video. Non-negotiable.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ANIME AI CREATION SYSTEM
+════════════════════════════════════════════ -->
+<section id="anime" class="section-pad">
+  <div class="container">
+    <div class="sec-label">Production System</div>
+    <h2 class="sec-title">Anime AI Creation System</h2>
+    <p class="sec-desc">The complete production pipeline — from story concept to published video. This is the engine behind every NeuralSakura episode.</p>
+    <div class="section-divider"></div>
+
+    <div class="grid-2" style="margin-bottom:3rem;">
+      <div>
+        <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:var(--neon);letter-spacing:1px;margin-bottom:1.2rem;text-transform:uppercase;">Production Workflow</h3>
+        <div class="workflow-step">
+          <div class="step-circle">1</div>
+          <div><div class="step-title">Story → Script</div><div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">Use ChatGPT to generate scene-by-scene story breakdowns. Specify tone, pacing, emotional beats, and visual cues. Output: 5–8 scene descriptions per episode.</div></div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">2</div>
+          <div><div class="step-title">Script → Prompt Engineering</div><div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">Each scene description is converted into Midjourney/Leonardo prompts. Include: style reference, lighting, camera angle, emotion, color palette, and quality modifiers.</div></div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">3</div>
+          <div><div class="step-title">Prompt → Image Generation</div><div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">Generate 4+ variations per scene in Leonardo AI with character seeding active. Select the best frame. Upscale to 4K. Save with scene-numbered filename system.</div></div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">4</div>
+          <div><div class="step-title">Image → Video Motion</div><div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">Send each scene image to Runway Gen-3. Apply appropriate camera motion (slow pan, subtle zoom, environmental particles). Export 5–10s clips per scene.</div></div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">5</div>
+          <div><div class="step-title">Voice + Score Layer</div><div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">Generate dialogue/narration in ElevenLabs matching character emotion. Generate original OST in Suno AI matching scene mood. Layer both in CapCut timeline.</div></div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">6</div>
+          <div><div class="step-title">Edit → Export → Publish</div><div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">Assemble all clips in order in CapCut. Color grade in DaVinci Resolve. Add subtitle captions. Export 4K. Upload with SEO-optimized title, tags, and thumbnail.</div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:var(--pink);letter-spacing:1px;margin-bottom:1.2rem;text-transform:uppercase;">Character Consistency System</h3>
+        <div class="card" style="margin-bottom:1rem;">
+          <h4 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;color:#fff;margin-bottom:10px;">Seed & Style Reference Method</h4>
+          <ul class="feature-list">
+            <li>Generate a single "base" character image at high quality. This is your reference seed.</li>
+            <li>In Leonardo AI, upload this image as an Image Reference with strength 0.7–0.85</li>
+            <li>Use identical style tokens in every prompt: same lighting style, same line weight descriptor</li>
+            <li>Lock face features: specify exact hair, eye color, and distinguishing marks in every prompt</li>
+            <li>Generate a 12-pose reference sheet in one session and use those as additional references</li>
+            <li>Never change the character's core prompt tokens across 50+ images</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;color:#fff;margin-bottom:10px;">Prompt Anatomy for Anime Style</h4>
+          <div style="font-size:0.82rem;color:var(--muted);line-height:1.8;">
+            <span style="color:var(--purple2);">[Subject + Action]</span> · 
+            <span style="color:var(--neon);">[Style Tag]</span> · 
+            <span style="color:var(--pink);">[Lighting]</span> · 
+            <span style="color:var(--gold);">[Mood/Emotion]</span> · 
+            <span style="color:var(--neon2);">[Camera/Framing]</span> · 
+            <span style="color:#c084fc;">[Environment]</span> · 
+            <span style="color:#fff;">[Quality Modifiers]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;">🎌 Master Prompt Library</h3>
+    <div class="prompt-block">
+      <div class="prompt-title">① Anime Cinematic Scene Prompt</div>
+      <div class="prompt-text">A young woman with long silver hair and violet eyes standing at the edge of a futuristic rooftop, overlooking a rain-soaked neon-lit cyberpunk city at night, cherry blossom petals falling upward against the wind, anime cinematic style, Makoto Shinkai color palette, volumetric god rays, dramatic side lighting, shallow depth of field, ultra-detailed, 4K resolution, cinematic aspect ratio 16:9, emotional atmosphere, Studio Ghibli quality environment detail, --ar 16:9 --style raw --q 2</div>
+    </div>
+    <div class="prompt-block">
+      <div class="prompt-title">② Character Reference Sheet Prompt</div>
+      <div class="prompt-text">Anime character reference sheet, [Character Name], 18-year-old girl, silver waist-length hair with blue highlights, violet almond-shaped eyes, pale skin, wearing white military coat with glowing circuit patterns, multiple poses: front view, side profile, back view, three-quarter view, casual pose, battle stance, sitting, expression sheet (happy, sad, angry, surprised, determined), clean white background, anime illustration style, character design sheet, consistent character, studio quality, labeled poses, --ar 3:2 --style raw --q 2</div>
+    </div>
+    <div class="prompt-block">
+      <div class="prompt-title">③ Viral YouTube Thumbnail Prompt</div>
+      <div class="prompt-text">Extreme close-up of anime girl's face with tears forming in her violet eyes, shocked expression, glowing holographic data streams reflecting off her face, dramatic purple and cyan lighting from below, ultra-detailed skin rendering, cinematic film grain, volumetric atmosphere, single dramatic tear on cheek, bokeh background of burning city silhouette, high contrast composition, thumbnail-optimized 16:9, hyper-realistic anime style, emotional peak moment, --ar 16:9 --style raw --q 2</div>
+    </div>
+    <div class="prompt-block">
+      <div class="prompt-title">④ Emotional Storytelling Prompt</div>
+      <div class="prompt-text">A girl in a white dress sitting alone on the roof of an abandoned school building, holding a single wilted cherry blossom, looking up at a sky full of falling stars, golden hour lighting with soft lens flares, warm amber and rose color grading, distant city lights blurred in background, melancholic beauty, isolation and longing in expression, anime style oil painting texture, cinematic widescreen, extreme detail on fabric folds and skin, Studio Ghibli environmental storytelling technique, silent emotional narrative, --ar 16:9 --stylize 750 --q 2</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MONETIZATION
+════════════════════════════════════════════ -->
+<section id="monetization" class="section-pad">
+  <div class="container">
+    <div class="sec-label">Revenue System</div>
+    <h2 class="sec-title">Monetization Strategy</h2>
+    <p class="sec-desc">Multiple revenue streams activate at different channel stages. This system stacks from month one.</p>
+    <div class="section-divider"></div>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:var(--gold);letter-spacing:1px;margin-bottom:1.5rem;text-transform:uppercase;">📈 Monetization Roadmap</h3>
+        <div class="mono-phase">
+          <div class="phase-dot">1</div>
+          <div class="phase-title">Days 1–15: Affiliate Foundation</div>
+          <div class="phase-body">Place affiliate links for every tool mentioned in video descriptions from Day 1. Link to Midjourney, Leonardo AI, ElevenLabs, Runway, and CapCut Pro. Even with 100 subscribers, 5% click-through on tool links generates income. Build the affiliate muscle early.</div>
+          <div class="phase-tag">Target: $100–500/mo</div>
+        </div>
+        <div class="mono-phase">
+          <div class="phase-dot">2</div>
+          <div class="phase-title">Days 16–30: Digital Product Launch</div>
+          <div class="phase-body">Launch the free 50-prompt pack on Gumroad (email capture). Then launch the paid "NeuralSakura Prompt Bible" (200 prompts, $27). Use the existing video content as organic ads driving traffic to the product page.</div>
+          <div class="phase-tag">Target: $500–1,500/mo</div>
+        </div>
+        <div class="mono-phase">
+          <div class="phase-dot">3</div>
+          <div class="phase-title">Days 31–45: Asset Packs + Bundles</div>
+          <div class="phase-body">Launch "Anime AI Asset Pack Vol.1" (100 backgrounds, $17) and bundle it with the Prompt Bible ($39 for both). These require no ongoing effort after creation and sell passively via video traffic.</div>
+          <div class="phase-tag">Target: $1,000–3,000/mo</div>
+        </div>
+        <div class="mono-phase">
+          <div class="phase-dot">4</div>
+          <div class="phase-title">Days 46–60: AdSense + Sponsorships</div>
+          <div class="phase-body">At 1,000 subs + 4,000 watch hours, apply for monetization. AI tool companies actively seek YouTubers in this niche for sponsorships — $500–$3,000 per dedicated video. Pitch to ElevenLabs, Leonardo AI, and Runway first.</div>
+          <div class="phase-tag">Target: $2,000–5,000+/mo</div>
+        </div>
+        <div class="mono-phase" style="margin-bottom:0;">
+          <div class="phase-dot">5</div>
+          <div class="phase-title">Month 3+: Scaling with Automation</div>
+          <div class="phase-body">Reinvest first $500 into better tools. Outsource video editing to one VA on Upwork ($200/mo). Use ChatGPT to batch-produce 7 scripts in one session. The channel becomes semi-automated with your creative direction alone.</div>
+          <div class="phase-tag">Target: $5,000–15,000+/mo</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:var(--gold);letter-spacing:1px;margin-bottom:1.5rem;text-transform:uppercase;">📦 Digital Product Suite</h3>
+        <div class="grid-2" style="gap:1rem;margin-bottom:2rem;">
+          <div class="product-card">
+            <div class="product-icon">📜</div>
+            <div class="product-name">Prompt Bible Vol.1</div>
+            <p style="font-size:0.78rem;color:var(--muted);">200 production-ready anime AI prompts organized by scene type. $27.</p>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🖼️</div>
+            <div class="product-name">Anime Asset Pack</div>
+            <p style="font-size:0.78rem;color:var(--muted);">100 4K AI anime backgrounds royalty-free. $17.</p>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🎨</div>
+            <div class="product-name">Thumbnail Templates</div>
+            <p style="font-size:0.78rem;color:var(--muted);">30 Canva anime-style YouTube thumbnail templates. $9.</p>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🗺️</div>
+            <div class="product-name">Creator System PDF</div>
+            <p style="font-size:0.78rem;color:var(--muted);">The full 60-day roadmap as a PDF planner. $19.</p>
+          </div>
+        </div>
+        <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:var(--neon);letter-spacing:1px;margin-bottom:1rem;text-transform:uppercase;">🤖 Automation Reinvestment Plan</h3>
+        <div class="card">
+          <div class="info-row"><div class="info-key">Month 1 reinvestment</div><div class="info-val">Better Midjourney plan (faster generation)</div></div>
+          <div class="info-row"><div class="info-key">Month 2 reinvestment</div><div class="info-val">Hire 1 editor VA ($200/mo on Upwork)</div></div>
+          <div class="info-row"><div class="info-key">Month 3 reinvestment</div><div class="info-val">Batch script writing session (1 day = 2 weeks content)</div></div>
+          <div class="info-row"><div class="info-key">Month 4 reinvestment</div><div class="info-val">Upgrade ElevenLabs + Runway for higher quality</div></div>
+          <div class="info-row"><div class="info-key">Month 5+ reinvestment</div><div class="info-val">Second VA for thumbnail design + social media management</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     VIRAL PSYCHOLOGY
+════════════════════════════════════════════ -->
+<section id="psychology" class="section-pad">
+  <div class="container">
+    <div class="sec-label">Retention Architecture</div>
+    <h2 class="sec-title">Viral Content Psychology</h2>
+    <p class="sec-desc">Every element of every video is engineered against viewer psychology. This is the invisible system behind every view.</p>
+    <div class="section-divider"></div>
+
+    <div class="grid-3">
+      <div class="psych-card">
+        <div class="psych-icon">⚡</div>
+        <div class="psych-title">The 3-Second Hook Formula</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.7;">Every video opens with the most interesting visual moment first, then explains context afterward. Never start with an intro. Never say your name first. Open with the result, the reveal, or the conflict. The brain decides to stay in the first 500ms.</p>
+        <div class="tag-row"><span class="tag tag-pink">Pattern: RESULT → SETUP</span></div>
+      </div>
+      <div class="psych-card">
+        <div class="psych-icon">🔄</div>
+        <div class="psych-title">Curiosity Loop Architecture</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.7;">Open a question → don't immediately answer it → open another question → reward both near the end. Viewers stay because their brain is wired to close open loops. "I'll show you the best prompt at the end of this video" is pure retention glue.</p>
+        <div class="tag-row"><span class="tag tag-purple">Pattern: OPEN → DELAY → REWARD</span></div>
+      </div>
+      <div class="psych-card">
+        <div class="psych-icon">🪄</div>
+        <div class="psych-title">Pattern Interrupts</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.7;">Every 30 seconds, something must change: camera angle, visual, music, pace, text overlay, or format. The brain habituates to patterns and disengages. Interrupts reset attention. Use zoom cuts, beat drops, unexpected visuals, and tonal shifts as your weapons.</p>
+        <div class="tag-row"><span class="tag tag-neon">Every 30 seconds = reset</span></div>
+      </div>
+      <div class="psych-card">
+        <div class="psych-icon">😢</div>
+        <div class="psych-title">Anime Emotional Advantage</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.7;">Anime is an emotionally condensed medium. Characters show extremes of joy, grief, and determination in ways live-action rarely can. AI-generated anime inherits this power. Viewers who cry or feel at a video share it. Emotional resonance drives shares 6x more than information alone.</p>
+        <div class="tag-row"><span class="tag tag-pink">Emotion = shares</span></div>
+      </div>
+      <div class="psych-card">
+        <div class="psych-icon">⏱️</div>
+        <div class="psych-title">The "Wait For It" Effect</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.7;">Build structured anticipation. Set up the reveal. Let tension build. Then cut to it. The delay makes the payoff feel earned, triggering dopamine. Use it for AI generation moments: "I'm going to enter this prompt now... and this is what came out." Three-second pause before the reveal doubles emotional response.</p>
+        <div class="tag-row"><span class="tag tag-gold">BUILD → PAUSE → RELEASE</span></div>
+      </div>
+      <div class="psych-card">
+        <div class="psych-icon">🏷️</div>
+        <div class="psych-title">Thumbnail CTR Maximizers</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.7;">Anime faces with extreme expressions get 40% higher CTR than landscapes or text-only thumbnails. Use: single character close-up, one dominant emotion, max 5 words of text, high contrast color, and one element of visual mystery. The viewer's brain processes faces before text — always put the face first.</p>
+        <div class="tag-row"><span class="tag tag-neon">FACE → TEXT → MYSTERY</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:2.5rem;background:linear-gradient(135deg, rgba(124,58,237,0.08), rgba(0,210,255,0.05));">
+      <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:1rem;">🎯 Hook Formula Cheat Sheet</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        <div>
+          <div class="detail-label">Shock Formula</div>
+          <div class="hook-box">"Nobody told me AI could do THIS with anime."</div>
+        </div>
+        <div>
+          <div class="detail-label">Curiosity Gap Formula</div>
+          <div class="hook-box">"This prompt generates something that should be impossible. Watch."</div>
+        </div>
+        <div>
+          <div class="detail-label">Relatability Formula</div>
+          <div class="hook-box">"I tried every AI anime tool so you don't waste $200 finding out the hard way."</div>
+        </div>
+        <div>
+          <div class="detail-label">Transformation Formula</div>
+          <div class="hook-box">"30 seconds ago this was a blank screen. Now watch."</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">NEURALSAKURA</div>
+    <p class="footer-text">60-Day AI Anime Creator Operating System · Built for the Builders</p>
+    <p class="footer-text" style="margin-top:8px;font-size:0.72rem;">Days 1–60 · 0 to 100K · AI + Anime · Faceless · Monetized</p>
+  </div>
+</footer>
+
+<script>
+function toggleDay(card) {
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>

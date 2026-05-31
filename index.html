@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Content Hub</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+    }
+
+    p {
+      margin-bottom: 30px;
+      color: #cbd5e1;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: 0.3s ease;
+    }
+
+    .btn-ai {
+      background: #3b82f6;
+    }
+
+    .btn-ai:hover {
+      background: #2563eb;
+    }
+
+    .btn-anime {
+      background: #ec4899;
+    }
+
+    .btn-anime:hover {
+      background: #db2777;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Welcome to My Content Hub</h1>
+    <p>Select a category to explore content</p>
+
+    <a class="btn btn-ai" href="content/1.html">AI Content</a>
+    <a class="btn btn-anime" href="content/2.html">Anime Content</a>
+
+    <footer>
+      © 2026 My Website • Built with HTML & CSS
+    </footer>
+  </div>
+</body>
+</html>
